@@ -1,0 +1,5 @@
+# rut;nombre;apellido;calle;numero;comuna;region;email;telefono;idiomas(,);aniosExperiencia;especialidades(,)
+22222222-2;Juan;Pérez;Los Carrera;321;Puerto Varas;Los Lagos;juan.perez@tours.cl;987111222;Español,Inglés;5;Trekking,Naturaleza
+18456789-K;María;Soto;San Martín;654;Frutillar;Los Lagos;maria.soto@tours.cl;912333444;Español,Alemán;8;Cultura,Historia
+20123456-5;Diego;Núñez;Av. Gran Bretaña;12;Puerto Montt;Los Lagos;diego.nunez@tours.cl;976543210;Español;2;Gastronomía
+99999999-0;Guía;ConRutMalo;Calle 1;1;Puerto Varas;Los Lagos;g@tours.cl;911111111;Español;1;Trekking

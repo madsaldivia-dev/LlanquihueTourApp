@@ -1,0 +1,5 @@
+# codigo;tipo;rut;nombre;apellido;calle;numero;comuna;region;email;telefono;empresa;estrellas;habitaciones
+PROV001;TRANSPORTE;11111111-1;Carlos;González;Av. Los Lagos;100;Puerto Varas;Los Lagos;carlos@turismosur.cl;987111111;Turismo Sur;;
+PROV002;ALOJAMIENTO;7654321-6;Eva;Díaz;Costanera;200;Frutillar;Los Lagos;eva@hotellago.cl;922222222;Hotel Lago;4;30
+PROV003;ALIMENTACION;9876543-3;Ricardo;Mena;Av. Vicente Pérez Rosales;300;Puerto Varas;Los Lagos;ricardo@sabores.cl;933333333;Sabores del Sur;;
+PROV004;SPA;17345678-6;Tipo;Desconocido;Calle 2;2;Puerto Varas;Los Lagos;t@spa.cl;944444444;Spa Lago;;

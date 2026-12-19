@@ -1,0 +1,8 @@
+# tipo;codigo;nombre;descripcion;precioBase;cupos;rutGuia;codigosProveedores(,);codigosParadas(,);extra1;extra2
+# GASTRONOMICA: extra1=cocina, extra2=incluyeAlmuerzo | CULTURAL: extra1=temática, extra2=incluyeMuseo | LACUSTRE: extra1=embarcación, extra2=horas
+GASTRONOMICA;TOUR001;Sabores del Sur;Ruta gastronómica por Frutillar y Puerto Varas;20000;5;20123456-5;PROV003,PROV001;PAR001,PAR005;Cocina chilota;true
+CULTURAL;TOUR002;Frutillar Cultural;Visita patrimonial a la colonización alemana;18000;10;18456789-K;PROV001;PAR001,PAR005;Colonización alemana;true
+LACUSTRE;TOUR003;Lago Todos los Santos;Navegación entre volcanes y bosque nativo;25000;12;22222222-2;PROV001,PROV002;PAR001,PAR002,PAR003;Catamarán;2.5
+AEREO;TOUR004;Vuelo Panorámico;Tipo de paquete que no existe;90000;4;22222222-2;PROV001;PAR001;Avioneta;1
+CULTURAL;TOUR005;Museo Sin Guía;El guía no está registrado;15000;8;55555555-5;PROV001;PAR001;Historia;false
+LACUSTRE;TOUR006;Parada Fantasma;Usa una parada que no existe;22000;6;22222222-2;PROV001;PAR099;Lancha;1.5

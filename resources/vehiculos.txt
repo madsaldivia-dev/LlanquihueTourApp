@@ -1,0 +1,6 @@
+# patente;marca;capacidad;codigoProveedorTransporte
+ABCD12;Mercedes-Benz;19;PROV001
+EFGH34;Toyota;6;PROV001
+IJKL56;Volvo;45;PROV001
+ZZ0000;Hyundai;abc;PROV001
+MNOP78;Ford;8;PROV999

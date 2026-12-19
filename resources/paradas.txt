@@ -1,0 +1,7 @@
+# codigo;lugar;hora;descripcion
+PAR001;Puerto Varas;08:00;Punto de encuentro y bienvenida
+PAR002;Saltos del Petrohué;09:30;Recorrido por los saltos de agua
+PAR003;Lago Todos los Santos;11:00;Tiempo libre para fotografías
+PAR004;Volcán Osorno;15:00;Visita a miradores y centro turístico
+PAR005;Frutillar;17:00;Recorrido por la costanera y el Teatro del Lago
+PAR006;Parada Mala;25:99;Hora inválida

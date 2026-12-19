@@ -1,0 +1,6 @@
+# rut;nombre;apellido;calle;numero;comuna;region;email;telefono;idCliente;nacionalidad
+12345678-5;Ana;Soto;Los Carrera;123;Puerto Varas;Los Lagos;ana.soto@mail.cl;987654321;CLI001;Chilena
+15234567-4;Pedro;Rojas;San Martín;456;Frutillar;Los Lagos;pedro.rojas@mail.cl;912345678;CLI002;Chilena
+16789012-1;Laura;Müller;Av. Costanera;789;Llanquihue;Los Lagos;laura.muller@mail.de;923456789;CLI003;Alemana
+12345678-9;Error;DigitoMalo;Calle Falsa;1;Puerto Montt;Los Lagos;error@mail.cl;900000000;CLI004;Chilena
+13579246-2;Sofía;Vega;Los Notros;55;Puerto Varas;Los Lagos;correo-sin-arroba;955555555;CLI005;Chilena
