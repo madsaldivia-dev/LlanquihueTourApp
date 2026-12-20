@@ -6,17 +6,17 @@ Prototipo de sistema de gestión para **Llanquihue Tour**, agencia de turismo de
 
 ## 📑 Contenido
 
-1. [Descripción general](#-descripción-general)
-2. [Cómo se resuelve el caso](#-cómo-se-resuelve-el-caso)
-3. [Arquitectura y paquetes](#-arquitectura-y-paquetes)
-4. [Resumen de clases](#-resumen-de-clases)
-5. [Diagramas](#-diagramas)
-6. [Archivos de datos](#-archivos-de-datos-txt)
-7. [Manejo de errores](#-manejo-de-errores)
-8. [Principios de POO aplicados](#-principios-de-poo-aplicados)
-9. [Funcionalidades](#-funcionalidades)
-10. [Cómo clonar y ejecutar](#-cómo-clonar-y-ejecutar)
-11. [Limitaciones y mejoras futuras](#-limitaciones-y-mejoras-futuras)
+1. Descripción general
+2. Cómo se resuelve el caso
+3. Arquitectura y paquetes
+4. Resumen de clases
+5. Diagramas
+6. Archivos de datos
+7. Manejo de errores
+8. Principios de POO aplicados
+9. Funcionalidades
+10. Cómo clonar y ejecutar
+11. Limitaciones y mejoras futuras
 
 ---
 
@@ -30,7 +30,7 @@ La agencia gestionaba sus operaciones de forma manual (correo, WhatsApp, planill
 - **Carga los datos desde archivos `.txt`** e informa cada línea inválida sin detenerse.
 - Permite operar por **consola** (menú) o por **interfaz gráfica** (Swing).
 
-> No es un sistema comercial final: los datos viven en memoria durante la ejecución (ver [limitaciones](#-limitaciones-y-mejoras-futuras)).
+> No es un sistema comercial final: los datos viven en memoria durante la ejecución (ver limitaciones).
 
 ---
 
@@ -52,12 +52,12 @@ La agencia gestionaba sus operaciones de forma manual (correo, WhatsApp, planill
 ```text
 Llanquihue-Tour/
 ├── src/
-│   ├── model/    entidades del dominio (sin dependencias de otras capas)
-│   ├── utils/    excepciones, validaciones y lectura de archivos .txt
-│   ├── data/     gestores con las colecciones y las reglas de negocio
-│   ├── app/      aplicación de consola (menú)
-│   └── ui/       interfaz gráfica Swing
-├── resources/    archivos .txt de datos de prueba
+│   ├── model/       entidades del dominio
+│   ├── utils/       excepciones, validaciones y lectura de archivos .txt
+│   ├── data/        gestores con las colecciones y las reglas de negocio
+│   ├── app/         aplicación de consola (menú)
+│   └── ui/          interfaz gráfica Swing
+├── resources/       archivos .txt de datos de prueba
 └── README.md
 ```
 
@@ -97,7 +97,7 @@ Los errores **se lanzan** en `model`, `data` y `utils`, y **se muestran** solo e
 | `RutaGastronomica` | Extiende `PaqueteTuristico` | Suma $8.000 por persona si incluye almuerzo |
 | `ExcursionCultural` | Extiende `PaqueteTuristico` | Suma $3.000 por persona si incluye museo |
 | `PaseoLacustre` | Extiende `PaqueteTuristico` | Recargo del 10 % por la embarcación |
-| `Reserva` | Implementa `Registrable` | Cliente + paquete + fecha + personas; `confirmar()`, `cancelar()`, `reactivar()` |
+| `Reserva` | Implementa `Registrable` | Cliente + paquete + fecha + personas; `confirmar()`, `cancelar()` |
 | `EstadoReserva`, `TipoProveedor` | Enums | Estados de una reserva y tipos de proveedor |
 
 ### Paquete `utils`
@@ -115,7 +115,7 @@ Los errores **se lanzan** en `model`, `data` y `utils`, y **se muestran** solo e
 |---|---|---|
 | `GestorPersonas` | `ArrayList<Persona>` | Agregar sin RUT duplicado, buscar por RUT/nombre, filtrar por tipo o idioma, contar con `instanceof` |
 | `GestorPaquetes` | `ArrayList<PaqueteTuristico>` | Agregar sin código duplicado, buscar y filtrar por tipo, precio, cupo, guía o proveedor |
-| `GestorReservas` | `ArrayList<Reserva>` + `Stack<Reserva>` | Crear (código automático), confirmar, cancelar y **deshacer la última cancelación** (pila) |
+| `GestorReservas` | `ArrayList<Reserva>` | Crear reservas (código automático), confirmar, cancelar y listar reservas |
 | `Agencia` | — | Agrupa los tres gestores y carga todos los archivos; la usan consola y GUI |
 
 ### Paquetes `app` y `ui`
@@ -123,7 +123,7 @@ Los errores **se lanzan** en `model`, `data` y `utils`, y **se muestran** solo e
 | Clase | Función |
 |---|---|
 | `app.Main` | Punto de entrada de la consola |
-| `app.MenuPrincipal` | Menú de 13 opciones; atrapa y muestra los errores |
+| `app.MenuPrincipal` | Menú de 12 opciones; atrapa y muestra los errores |
 | `app.EntradaConsola` | Lectura por consola que **vuelve a preguntar** si el dato es inválido |
 | `ui.VentanaPrincipal` | `JFrame` con pestañas (Personas, Paquetes, Reservas, Nuevo cliente, Nueva reserva, Carga de datos) |
 | `ui.PanelListado<T extends Registrable>` | Listado genérico con buscador y detalle; sirve para cualquier entidad |
@@ -148,7 +148,6 @@ classDiagram
         +registrar() String
         +mostrarDatos() String
     }
-
     class Persona {
         <<abstract>>
         -String nombre
@@ -197,7 +196,6 @@ classDiagram
         -int capacidad
         +esBus() boolean
     }
-
     class PaqueteTuristico {
         <<abstract>>
         -String codigo
@@ -231,17 +229,14 @@ classDiagram
     Registrable <|.. Vehiculo
     Registrable <|.. PaqueteTuristico
     Registrable <|.. Reserva
-
     Persona <|-- Cliente
     Persona <|-- Guia
     Persona <|-- Proveedor
     Proveedor <|-- OperadorTransporte
     Proveedor <|-- ProveedorAlojamiento
-
     PaqueteTuristico <|-- RutaGastronomica
     PaqueteTuristico <|-- ExcursionCultural
     PaqueteTuristico <|-- PaseoLacustre
-
     Persona *-- Rut
     Persona *-- Direccion
     OperadorTransporte *-- Vehiculo : flota
@@ -268,7 +263,6 @@ classDiagram
     }
     class GestorReservas {
         -ArrayList~Reserva~ reservas
-        -Stack~Reserva~ historialCancelaciones
     }
     Agencia *-- GestorPersonas
     Agencia *-- GestorPaquetes
@@ -290,7 +284,6 @@ erDiagram
     GUIA ||--o{ PAQUETE : dirige
     PAQUETE }o--o{ PROVEEDOR : usa
     PAQUETE }o--o{ PARADA : "itinerario"
-
     PERSONA {
         string rut PK
         string nombre
@@ -387,7 +380,7 @@ Los archivos de ejemplo incluyen **una o más líneas inválidas a propósito** 
 | **Sobrecarga** | `PaqueteTuristico.calcularPrecio(int)` / `calcularPrecio(int, double)`; `OperadorTransporte.agregarVehiculo(Vehiculo)` / `agregarVehiculo(String, String, int)` |
 | **`instanceof`** | `GestorPersonas.contarPorTipo()` y el resumen general de la consola |
 | **Excepciones personalizadas** | Paquete `utils` |
-| **Colecciones** | `ArrayList` en los gestores, `Stack` para deshacer cancelaciones |
+| **Colecciones** | `ArrayList` en `GestorPersonas`, `GestorPaquetes` y `GestorReservas` para almacenar, recorrer, buscar y filtrar objetos |
 | **Genéricos** | `PanelListado<T>`, `PanelFormulario<T>`, `ResultadoCarga<T>`, `GestorPersonas.listarPorTipo(Class<T>)`, `UtilidadesUI.llenarCombo` |
 | **Archivos externos** | `LectorArchivos` lee los `.txt` y los convierte en objetos |
 
@@ -397,24 +390,23 @@ Los archivos de ejemplo incluyen **una o más líneas inválidas a propósito** 
 
 ### Consola (`app.Main`)
 
-1. Listar personas (clientes, guías, proveedores o todas)
-2. Buscar persona por RUT o nombre
-3. Filtrar guías por idioma
-4. Listar paquetes
-5. Filtrar paquetes (precio máximo, tipo, cupo para N personas)
-6. Detalle de un paquete y cotización con descuento
-7. Registrar un cliente nuevo
-8. Crear reserva
-9. Confirmar reserva
-10. Cancelar reserva (devuelve los cupos)
-11. Deshacer la última cancelación
-12. Listar reservas (todas, por cliente o por estado)
-13. Resumen general de todas las entidades `Registrable`
+1. Listar personas (clientes, guías, proveedores o todas).
+2. Buscar persona por RUT o nombre.
+3. Filtrar guías por idioma.
+4. Listar paquetes turísticos.
+5. Filtrar paquetes (precio máximo, tipo o cupos disponibles para N personas).
+6. Consultar el detalle de un paquete y realizar cotizaciones con descuento.
+7. Registrar un cliente nuevo.
+8. Crear una reserva.
+9. Confirmar una reserva.
+10. Cancelar una reserva (devuelve los cupos).
+11. Listar reservas (todas, por cliente o por estado).
+12. Mostrar un resumen general de las entidades `Registrable`.
 
 ### Interfaz gráfica (`ui.VentanaPrincipal`)
 
 - **Personas / Paquetes / Reservas:** listados con buscador por texto y panel de detalle.
-- **Reservas:** botones *Confirmar*, *Cancelar* y *Deshacer última cancelación*.
+- **Reservas:** botones para confirmar y cancelar reservas.
 - **Nuevo cliente / Nueva reserva:** formularios con validación; los errores se muestran en un cuadro de diálogo.
 - **Carga de datos:** informe de los archivos leídos y de cada línea con error.
 
@@ -465,8 +457,8 @@ java -cp out app.Main "C:\ruta\a\mis\datos"
 1. Ejecutar la consola y observar el informe de carga con los errores por línea.
 2. Opción **8**: reservar 5 personas en `TOUR001` (solo quedan 2 cupos) → se rechaza.
 3. Opción **7**: registrar un cliente con un RUT de dígito incorrecto → vuelve a preguntar.
-4. Opción **10** y luego **11**: cancelar una reserva y deshacer la cancelación.
-5. Abrir la GUI y repetir desde las pestañas.
+4. Opción **10**: cancelar una reserva existente y comprobar que los cupos se devuelvan al paquete.
+5. Abrir la GUI y repetir las consultas y operaciones disponibles desde las pestañas.
 
 ---
 
@@ -484,4 +476,4 @@ java -cp out app.Main "C:\ruta\a\mis\datos"
 
 Proyecto académico — *Desarrollo Orientado a Objetos I*, Evaluación Final Transversal.
 
-**Autora Madeleine Vergara_
+**Autora:** Madeleine Vergara
